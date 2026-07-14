@@ -1,0 +1,13 @@
+{
+    "name": "Nettle.XR.Display.Editor",
+    "rootNamespace": "Nettle",
+    "references": [
+        "Nettle.XR.Display",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

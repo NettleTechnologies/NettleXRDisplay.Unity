@@ -1,0 +1,18 @@
+{
+  "name": "com.nettle.xr.display",
+  "version": "1.0.2",
+  "displayName": "Nettle XR Display",
+  "keywords": [
+    "xreditorsubsystem"
+  ],
+  "description": "Native XR display provider for the Nettle stereo display. Registers a real XRDisplaySubsystem so Unity/HDRP run their standard single-pass instanced stereo path (one culling pass, one shadow pass, both eyes instanced into a texture array) without render pipeline modifications. Per-eye poses and projections are pushed from the application every frame; the application composites the eye texture array onto the frame-packing display itself.",
+  "unity": "6000.0",
+  "license": "Proprietary",
+  "repository": {
+    "type": "git",
+    "url": "REPLACE_WITH_YOUR_GIT_URL"
+  },
+  "dependencies": {
+    "com.unity.xr.management": "4.6.0"
+  }
+}
