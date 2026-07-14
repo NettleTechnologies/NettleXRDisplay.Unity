@@ -10,7 +10,7 @@
   "license": "Proprietary",
   "repository": {
     "type": "git",
-    "url": "REPLACE_WITH_YOUR_GIT_URL"
+    "url": "https://github.com/NettleTechnologies/NettleXRDisplay.Unity"
   },
   "dependencies": {
     "com.unity.xr.management": "4.6.0"
