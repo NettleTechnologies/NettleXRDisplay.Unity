@@ -37,5 +37,3 @@ NettleXRCamera.GetOrAdd(camera).Mode = NettleXRCamera.OutputMode.Mono;
 ```
 
 Nettle XR uses `MainCamera` for device output by default. To place the virtual display or select another camera, add **GameObject → NettleXR → Nettle Display** and assign **Render Camera**. Keep **XR Rendering** enabled in both modes.
-
-[Native provider source](https://github.com/NettleTechnologies/NettleXRDisplay)
