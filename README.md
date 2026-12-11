@@ -1,34 +1,34 @@
 # NettleXRDisplay.Unity
 
-Nettle XR Display добавляет в Unity стереорендер с трекингом глаз для **NettleBox** и **ILLUMETRY IO / NettleDesk**. Пакет предназначен для Unity 6 на Windows x64, поддерживает URP и HDRP и работает с Direct3D 11 и Direct3D 12.
+Nettle XR Display brings tracked stereoscopic rendering to Unity for **NettleBox** and **ILLUMETRY IO / NettleDesk** devices. It supports Unity 6 on Windows x64 with URP or HDRP and Direct3D 11 or Direct3D 12.
 
-## Установка
+## Installation
 
-1. Создайте проект URP или HDRP и выберите **Windows x64** в **File → Build Profiles**. В настройках Player выберите **Direct3D11** или **Direct3D12**.
-2. Откройте **Window → Package Manager → + → Install package from git URL** и вставьте URL:
+1. Create a URP or HDRP project. Select **Windows x64** in **File → Build Profiles** and set the Player graphics API to **Direct3D11** or **Direct3D12**.
+2. Open **Window → Package Manager → + → Install package from git URL** and enter:
 
    ```text
    https://github.com/NettleTechnologies/NettleXRDisplay.Unity.git
    ```
 
-3. Установите SDK для панели по списку ниже. Перезапустите Unity после первой установки нативного провайдера.
-4. Откройте **Window → Nettle XR Wizzard**. Окно проверяет графический API, загрузчик, камеру, настройки теней и наличие SDK. Кнопки **Fix** применяют исправления отдельно. В новом Windows-проекте без настроенного XR пакет сам включает **Nettle XR Display** и **Initialize XR on Startup**.
+3. Install the SDK for your device from the table below. Restart Unity after installing the native provider for the first time.
+4. Open **Window → Nettle XR Wizzard** to check the graphics API, XR loader, camera, shadow settings, and SDK installation. Use **Fix** to apply individual changes. In a new Windows project without an XR configuration, the package selects **Nettle XR Display** and enables **Initialize XR on Startup**.
 
-## Зависимости
+## Dependencies
 
-| Что используется | Что установить |
+| Requirement | Installation |
 |---|---|
-| Unity XR Plug-in Management 4.6.0 | Package Manager устанавливает зависимость автоматически. |
-| NettleBox | Установите [NettleBox Tracking SDK](https://github.com/NettleTechnologies/NettleBox-Tracking-SDK) через Git URL `https://github.com/NettleTechnologies/NettleBox-Tracking-SDK.git`. |
-| ILLUMETRY IO / NettleDesk | Установите [Antilatency SDK](https://developers.antilatency.com/) для Unity и Windows x64. Референсная версия — 4.6.2. Нужны Device Network, Alt Tracking, Alt Environment Selector, Stereo Glasses и Illumetry Display. |
+| Unity XR Plug-in Management 4.6.0 | Installed automatically by Package Manager. |
+| NettleBox | Install the [NettleBox Tracking SDK](https://github.com/NettleTechnologies/NettleBox-Tracking-SDK) from `https://github.com/NettleTechnologies/NettleBox-Tracking-SDK.git`. Repository access is required. |
+| ILLUMETRY IO / NettleDesk | Install the [Antilatency SDK](https://developers.antilatency.com/) for Unity and Windows x64. The reference version is 4.6.2. Include Device Network, Alt Tracking, Alt Environment Selector, Stereo Glasses, and Illumetry Display. |
 
-Установите SDK для тех панелей, которые использует проект. Для загрузки NettleBox Tracking SDK сейчас нужен доступ к его репозиторию. Для DOTS доступен [мост Nettle XR Display for Entities](Extras~/com.nettle.xr.display.entities), устанавливаемый по URL `https://github.com/NettleTechnologies/NettleXRDisplay.Unity.git?path=/Extras~/com.nettle.xr.display.entities`.
+For DOTS projects, install the optional [Nettle XR Display for Entities bridge](Extras~/com.nettle.xr.display.entities) from `https://github.com/NettleTechnologies/NettleXRDisplay.Unity.git?path=/Extras~/com.nettle.xr.display.entities`.
 
-## Принцип работы
+## How it works
 
-Нативный провайдер запрашивает положения глаз, рассчитывает две асимметричные проекции относительно плоскости панели и передаёт их Unity XR Display Subsystem. Unity рендерит сцены для обоих глаз, а провайдер упаковывает кадры для вывода на панель. Для стереокамер пакет автоматически корректирует общий объём отсечения, используемый в том числе для каскадных теней.
+The native provider reads the tracked eye positions and computes an asymmetric projection for each eye relative to the display plane. Unity renders both views through its XR Display Subsystem, then the provider packs the frames for presentation on the device. For stereo rendering, the package adjusts the shared culling frustum that Unity also uses for cascaded shadows.
 
-Камера с тегом `MainCamera` начинает в режиме **Stereo**. Остальные камеры по умолчанию получают **Mono**. Режим выбирается в компоненте **Nettle XR Camera** и меняется во время работы:
+A camera tagged `MainCamera` starts in **Stereo**. Other cameras default to **Mono**. Change the mode in the **Nettle XR Camera** component or at runtime:
 
 ```csharp
 using Nettle.XR;
@@ -36,6 +36,6 @@ using Nettle.XR;
 NettleXRCamera.GetOrAdd(camera).Mode = NettleXRCamera.OutputMode.Mono;
 ```
 
-По умолчанию панель использует `MainCamera`. Чтобы задать положение виртуальной панели или выбрать другую камеру вывода, добавьте **GameObject → NettleXR → Nettle Display** и укажите **Render Camera**. В обоих режимах оставьте **XR Rendering** включённым.
+Nettle XR uses `MainCamera` for device output by default. To place the virtual display or select another camera, add **GameObject → NettleXR → Nettle Display** and assign **Render Camera**. Keep **XR Rendering** enabled in both modes.
 
-[Исходники нативного провайдера](https://github.com/NettleTechnologies/NettleXRDisplay)
+[Native provider source](https://github.com/NettleTechnologies/NettleXRDisplay)
