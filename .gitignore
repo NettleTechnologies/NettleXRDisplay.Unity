@@ -1,0 +1,15 @@
+/out/
+/.deps/
+**/bin/
+**/obj/
+*.user
+
+**/.zig-cache/
+**/.vs/
+**/Library/
+**/Temp/
+**/Logs/
+**/UserSettings/
+*.tmp
+*.bak
+*.log

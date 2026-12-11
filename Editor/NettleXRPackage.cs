@@ -3,45 +3,23 @@ using UnityEditor;
 using UnityEditor.XR.Management.Metadata;
 using UnityEngine;
 
-namespace Nettle {
-    /// <summary>
-    /// Makes NettleXRLoader show up in the XR Plug-in Management UI (IXRPackage implementers are
-    /// discovered by reflection). The packageId must match this package's name, otherwise
-    /// XR Plug-in Management tries to install it from the registry when the loader is enabled.
-    /// </summary>
-    internal class NettleXRPackage : IXRPackage {
-        private class LoaderMetadata : IXRLoaderMetadata {
-            public string loaderName { get; set; }
-            public string loaderType { get; set; }
-            public List<BuildTargetGroup> supportedBuildTargets { get; set; }
+namespace Nettle.XR {
+    internal sealed class NettleXRPackage : IXRPackage {
+        private sealed class LoaderMetadata : IXRLoaderMetadata {
+            public string loaderName => "Nettle XR Display";
+            public string loaderType => typeof(NettleXRLoader).FullName;
+            public List<BuildTargetGroup> supportedBuildTargets { get; } = new() { BuildTargetGroup.Standalone };
         }
 
-        private class PackageMetadata : IXRPackageMetadata {
-            public string packageName { get; set; }
-            public string packageId { get; set; }
-            public string settingsType { get; set; }
-            public List<IXRLoaderMetadata> loaderMetadata { get; set; }
+        private sealed class PackageMetadata : IXRPackageMetadata {
+            public string packageName => "Nettle XR Display";
+            public string packageId => "com.nettle.xr.display";
+            public string settingsType => typeof(NettleXRSettings).FullName;
+            public List<IXRLoaderMetadata> loaderMetadata { get; } = new() { new LoaderMetadata() };
         }
 
-        private static readonly IXRPackageMetadata s_Metadata = new PackageMetadata {
-            packageName = "Nettle XR Display",
-            packageId = "com.nettle.xr.display",
-            settingsType = typeof(NettleXRSettings).FullName,
-            loaderMetadata = new List<IXRLoaderMetadata> {
-                new LoaderMetadata {
-                    loaderName = "Nettle XR Display",
-                    loaderType = typeof(NettleXRLoader).FullName,
-                    supportedBuildTargets = new List<BuildTargetGroup> {
-                        BuildTargetGroup.Standalone
-                    }
-                }
-            }
-        };
+        public IXRPackageMetadata metadata { get; } = new PackageMetadata();
 
-        public IXRPackageMetadata metadata => s_Metadata;
-
-        public bool PopulateNewSettingsInstance(ScriptableObject obj) {
-            return true;
-        }
+        public bool PopulateNewSettingsInstance(ScriptableObject obj) => obj is NettleXRSettings;
     }
 }

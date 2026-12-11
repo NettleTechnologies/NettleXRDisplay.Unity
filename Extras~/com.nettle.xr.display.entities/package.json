@@ -1,0 +1,11 @@
+{
+  "name": "com.nettle.xr.display.entities",
+  "version": "0.1.3",
+  "displayName": "Nettle XR Display for Entities",
+  "description": "Optional Unity Entities bridge for Nettle display and tracking data.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.nettle.xr.display": "0.3.0",
+    "com.unity.entities": "1.3.15"
+  }
+}

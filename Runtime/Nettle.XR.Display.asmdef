@@ -1,8 +1,5 @@
 {
-    "name": "Nettle.XR.Display",
-    "rootNamespace": "Nettle",
-    "references": [
-        "Unity.XR.Management"
-    ],
-    "autoReferenced": true
+  "name": "Nettle.XR.Display",
+  "rootNamespace": "Nettle.XR",
+  "references": ["Unity.XR.Management"]
 }

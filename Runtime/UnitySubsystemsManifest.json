@@ -2,9 +2,8 @@
   "name": "NettleXRDisplay",
   "version": "1.0.0",
   "libraryName": "NettleXRDisplay",
-  "displays": [
-    {
-      "id": "NettleDisplay"
-    }
-  ]
+  "displays": [{
+    "id": "NettleDisplay",
+    "supportedMirrorBlitReservedModes": ["leftEye", "rightEye", "sideBySide"]
+  }]
 }

@@ -1,0 +1,5 @@
+{
+  "name": "Nettle.XR.Display.Entities",
+  "rootNamespace": "Nettle.XR.Entities",
+  "references": ["Nettle.XR.Display", "Unity.Entities", "Unity.Mathematics"]
+}

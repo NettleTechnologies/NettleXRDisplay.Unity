@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e8ae6e38b5085ae4b86a6652debd1640
+guid: 2336863371954e7bb51ce18f5fa3708c
 PluginImporter:
   externalObjects: {}
   serializedVersion: 3
@@ -19,18 +19,11 @@ PluginImporter:
       settings:
         CPU: x86_64
         DefaultValueInitialized: true
-    Win:
-      enabled: 0
-      settings:
-        CPU: None
+        OS: Windows
     Win64:
       enabled: 1
       settings:
         CPU: x86_64
-    WindowsStoreApps:
-      enabled: 0
-      settings:
-        CPU: x64
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
+  userData:
+  assetBundleName:
+  assetBundleVariant:
